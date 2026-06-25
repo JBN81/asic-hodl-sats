@@ -1,0 +1,92 @@
+# =============================================================================
+# word_mappings.yaml  --  variant consolidation for the new-language terms
+# -----------------------------------------------------------------------------
+# WHY THIS EXISTS
+# The members of the community were still negotiating the "correct" spelling
+# and spacing of new words as they were invented. The same concept therefore
+# shows up as plurals, hyphenations, separated compounds, and abbreviations
+# (e.g. "altcoin", "altcoins", "alt coin", "alt coins"). Before counting
+# keywords we map every variation onto one canonical form so they are counted
+# as a single word rather than several different ones.
+#
+# IMPORTANT: we deliberately do NOT stem or lemmatize the corpus, because that
+# would distort the very new language we are trying to detect. This explicit,
+# hand-curated mapping is the controlled alternative.
+#
+# Format:   canonical_form: [list, of, surface, variations]
+# Matching is whole-word and case-insensitive.
+# =============================================================================
+
+mappings:
+  address:          ["address", "addresses"]
+  airdrop:          ["airdrop", "airdrops", "air drop", "air drops"]
+  altcoin:          ["altcoin", "altcoins", "alt coin", "alt coins"]
+  ape:              ["ape", "apeing", "aping"]
+  bag:              ["bag", "bags"]
+  bagholder:        ["bag holder", "bag holders", "bagholder", "bagholders"]
+  bitcoinmaximalist: ["bitcoin maximalist", "bitcoin maximalists"]
+  block:            ["block", "blocks"]
+  blockchain:       ["blockchain", "blockchains", "block chain", "block chains"]
+  btfd:             ["btd", "btfd"]
+  chain:            ["chain", "chains"]
+  coin:             ["coin", "coins"]
+  coldwallet:       ["cold wallet", "cold wallets", "coldwallet", "coldwallets"]
+  cryptocurrency:   ["cryptocurrency", "cryptocurrencies", "crypto currency", "crypto currencies"]
+  cryptography:     ["cryptography"]
+  cryptojacking:    ["cryptojacking", "cryptojackings", "crypto jacking", "crypto jackings"]
+  dao:              ["dao"]
+  dapp:             ["dapp", "dapps"]
+  defi:             ["defi"]
+  degen:            ["degen"]
+  diamondhands:     ["diamond hands", "diamond hand", "diamondhand", "diamondhands"]
+  dogecoin:         ["dogecoin"]
+  dyor:             ["dyor"]
+  ether:            ["eth", "ether"]
+  ethereum:         ["ethereum"]
+  exchange:         ["exchange", "exchanges"]
+  fiat:             ["fiat"]
+  flippening:       ["flippening", "flip"]
+  fomo:             ["fomo"]
+  fork:             ["fork", "forks"]
+  fud:              ["fud"]
+  gas:              ["gas"]
+  gm:               ["gm"]
+  halving:          ["halving"]
+  hash:             ["hash"]
+  hodl:             ["hodl"]
+  hotwallet:        ["hot wallet", "hot wallets", "hotwallet", "hotwallets"]
+  ico:              ["ico", "icos"]
+  kyc:              ["kyc"]
+  lambo:            ["lambo"]
+  ledger:           ["ledger", "ledgers"]
+  lfg:              ["lfg"]
+  liquidity:        ["liquidity"]
+  marketcap:        ["market cap", "marketcap"]
+  memecoin:         ["memecoin"]
+  mining:           ["mining", "mine"]
+  mint:             ["mint", "minting"]
+  moon:             ["moon", "mooning", "to the moon"]
+  mtgox:            ["mtgox", "mt gox"]
+  nft:              ["nft", "nfts"]
+  ngmi:             ["ngmi"]
+  nocoiner:         ["nocoiner", "nocoiners", "no coiner", "no coiners"]
+  paperhand:        ["paper hand", "paper hands", "paperhand", "paperhands"]
+  pumpNdump:        ["pump and dump", "pump dump"]
+  rekt:             ["rekt"]
+  rugpull:          ["rug pull", "rug pulls", "rugpull", "rugpulls"]
+  satoshin:         ["satoshi nakamoto"]
+  satoshi:          ["satoshi", "satoshis", "sats"]
+  scamcoin:         ["scam coin", "scam coins", "scamcoin", "scamcoins"]
+  seed:             ["seed", "seed phrase", "seedphrase"]
+  sharding:         ["sharding"]
+  shill:            ["shill", "shills"]
+  smartcontract:    ["smart contract", "smart contracts", "smartcontract", "smartcontracts"]
+  stablecoin:       ["stablecoin", "stablecoins", "stable coin", "stable coins"]
+  tether:           ["tether"]
+  token:            ["token", "tokens"]
+  vaporware:        ["vaporware"]
+  wagmi:            ["wagmi"]
+  wallet:           ["wallet", "wallets"]
+  wei:              ["wei"]
+  whale:            ["whale", "whales"]
+  whenlambo:        ["when lambo", "whenlambo"]

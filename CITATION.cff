@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this software or its methodology, please cite the paper below."
+title: "ASIC, Hodl, Sats: New Language, Common Ground, and the Diffusion of Innovation (analysis pipeline)"
+authors:
+  - family-names: "Nicholson"
+    given-names: "Jesse-Burton"
+    affiliation: "University of Pittsburgh"
+  - family-names: "Alvarez"
+    given-names: "Sharon A."
+    affiliation: "University of Pittsburgh"
+  - family-names: "Newman"
+    given-names: "Arielle"
+    affiliation: "Syracuse University"
+  - family-names: "Ramasubbu"
+    given-names: "Narayan"
+    affiliation: "University of Pittsburgh"
+keywords:
+  - "diffusion of innovation"
+  - "common ground"
+  - "paradox theory"
+  - "natural language processing"
+  - "TF-IDF"
+  - "YAKE"
+  - "Bitcoin"
+  - "computational social science"
+license: MIT
+date-released: "2026-06-25"

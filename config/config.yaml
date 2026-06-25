@@ -1,0 +1,97 @@
+# =============================================================================
+# config.yaml  --  central configuration for the entire pipeline
+# -----------------------------------------------------------------------------
+# Everything that you might want to change lives here, so you (almost) never
+# have to edit the Python code. Each script reads this file at startup.
+#
+# Paths are relative to the repository root (the folder that contains this
+# `config/` directory). You can also give absolute paths -- for example, point
+# `raw_corpus` at the 8 GB file on your external RAID volume.
+# =============================================================================
+
+project_name: "asic-hodl-sats"
+
+# -- Reproducibility ----------------------------------------------------------
+# A single random seed used everywhere (numpy, random, scikit-learn, YAKE).
+# 412 is kept deliberately so results are byte-for-byte reproducible.
+random_seed: 412
+
+# -- Parallelism --------------------------------------------------------------
+# The pipeline is CPU-bound (frequency counts, TF-IDF, YAKE), so it scales with
+# CPU cores rather than GPU. `n_cores` is the number you WANT to use; the code
+# automatically clamps it to the number your machine actually has.
+# On the M1 Max (10 cores) leave this at 10.
+n_cores: 10
+
+# -- File locations -----------------------------------------------------------
+paths:
+  # Raw scraped corpus (one row per forum post). Columns expected:
+  #   date, title, text, source   (author/board optional)
+  # For the real study this is the ~8 GB BitcoinComplete file. For a quick demo
+  # it points at the small synthetic sample shipped in the repo.
+  raw_corpus:        "data/sample/sample_posts.csv"
+
+  # Intermediate (checkpointed) artefacts -- safe to delete; the pipeline can
+  # always regenerate them.
+  interim_dir:       "data/interim"
+
+  # Cleaned, fully-processed corpus (one row per post, with `processed_text`).
+  processed_corpus:  "data/processed/corpus_processed.csv"
+
+  # Per-event 6-month window slices (pre_/post_ CSVs land here).
+  windows_dir:       "data/interim/windows"
+
+  # Reference inputs.
+  dictionary:        "data/dictionary/dictionary_new_language.csv"
+  word_mappings:     "config/word_mappings.yaml"
+  events:            "config/events.yaml"
+  custom_stopwords:  "data/interim/custom_stopwords.csv"
+
+  # Outputs.
+  keywords_dir:      "outputs/keywords"
+  tables_dir:        "outputs/tables"
+  figures_dir:       "outputs/figures"
+  checkpoints_dir:   "outputs/checkpoints"
+
+# -- Corpus / column settings -------------------------------------------------
+corpus:
+  date_col:   "date"
+  text_col:   "text"
+  title_col:  "title"
+  source_col: "source"
+  # Only keep rows whose `source` equals this value (set to null to keep all).
+  source_filter: "bitcoin talk forum"
+  # The text column the analysis stages consume after preprocessing.
+  processed_col: "processed_text"
+
+# -- Event windows ------------------------------------------------------------
+events_window:
+  months_before: 6     # 6-month pre-event window
+  months_after:  6     # 6-month post-event window
+
+# -- Keyword extraction -------------------------------------------------------
+keywords:
+  top_n: 25            # keep the top-25 keywords per window (paper default)
+  # Sensitivity-analysis thresholds (paper also reports 20/15/10).
+  sensitivity_levels: [25, 20, 15, 10]
+  min_token_len: 2     # ignore 1-character tokens
+  # The study term itself is removed so it can't dominate every list.
+  drop_terms: ["bitcoin", "bitcoins", "btc", "quote"]
+
+  tfidf:
+    # scikit-learn TfidfVectorizer is fit on the WHOLE corpus, then each window
+    # is scored against that global vocabulary (matches the original code).
+    sublinear_tf: false
+    norm: "l2"
+
+  yake:
+    language: "en"
+    max_ngram_size: 1          # single-word keywords
+    deduplication_threshold: 0.9
+    # YAKE returns LOW scores for the MOST important words.
+
+# -- First-appearance (Figure 2) ----------------------------------------------
+first_appearance:
+  # A word is considered "to have appeared" once it reaches this many uses.
+  occurrences_required: 5
+  resample: "Q"        # bucket new-word arrivals by calendar quarter

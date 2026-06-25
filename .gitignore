@@ -1,0 +1,37 @@
+# --- Data (too large / not for public distribution) --------------------------
+# The real corpus is ~8 GB. Keep it OUT of git. The small synthetic sample in
+# data/sample/ is committed so the pipeline runs out-of-the-box.
+data/raw/*
+data/interim/*
+data/processed/*
+!data/sample/
+!data/dictionary/
+!data/**/.gitkeep
+
+# --- Generated outputs -------------------------------------------------------
+outputs/keywords/*
+outputs/figures/*
+outputs/tables/*
+outputs/checkpoints/*
+!outputs/**/.gitkeep
+
+# --- Python ------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+.venv/
+venv/
+env/
+
+# --- OS / editor -------------------------------------------------------------
+.DS_Store
+.vscode/
+.idea/
+
+# --- LibreOffice lock/temp files (left over from docx->pdf conversion) --------
+.~lock.*#
+*.tmp
+
+# Unpublished working paper - keep LOCAL only, never publish
+paper/

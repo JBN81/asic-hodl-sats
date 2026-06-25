@@ -1,0 +1,21 @@
+# Core data handling
+pandas>=2.0
+numpy>=1.24
+
+# Machine-learning keyword extraction
+scikit-learn>=1.3      # TF-IDF (TfidfVectorizer)
+yake>=0.4.8            # YAKE! unsupervised keyword extractor
+
+# NLP utilities
+nltk>=3.8              # English stopword list + tokenizer
+
+# Visualisation
+matplotlib>=3.7
+
+# Config + progress + I/O
+pyyaml>=6.0            # reads config/*.yaml
+tqdm>=4.65             # progress bars on long-running steps
+
+# Optional (only needed if you scrape the forum yourself)
+requests>=2.31
+beautifulsoup4>=4.12

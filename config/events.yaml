@@ -1,0 +1,53 @@
+# =============================================================================
+# events.yaml  --  the 5 paradoxes and their 4 touchstone events each
+# -----------------------------------------------------------------------------
+# These are the 20 "touchstone" events from Table 1 of the paper. For each
+# event the pipeline builds a 6-month-before and 6-month-after window and
+# extracts keywords from each (5 paradoxes x 4 events x 2 windows = 40 lists).
+#
+# `id` follows the original naming convention used in the dissertation code:
+#   ten<paradox>event<n>  e.g. ten3aevent2  (paradox 3a, event 2).
+# Dates are the operational dates used for windowing; edit freely.
+# =============================================================================
+
+paradoxes:
+
+  - id: "1"
+    name: "Privacy & Anonymity vs. Openness & Trust"
+    events:
+      - {id: "ten1event1", date: "2011-02-15", label: "Silk Road launches"}
+      - {id: "ten1event2", date: "2012-09-27", label: "Launch of the Bitcoin Foundation"}
+      - {id: "ten1event3", date: "2013-10-02", label: "Shutdown of Silk Road and seizure of bitcoin"}
+      - {id: "ten1event4", date: "2020-11-05", label: "Additional seizure of Silk Road-associated bitcoin"}
+
+  - id: "2"
+    name: "Regulatory Environment: Wild West vs. Government Regulation"
+    events:
+      - {id: "ten2event1", date: "2013-03-25", label: "IRS/FinCEN treats bitcoin as property/value"}
+      - {id: "ten2event2", date: "2015-10-22", label: "EU Court of Justice rules bitcoin not subject to VAT"}
+      - {id: "ten2event3", date: "2018-03-07", label: "SEC rules crypto exchanges must register"}
+      - {id: "ten2event4", date: "2021-09-24", label: "China bans all cryptocurrencies"}
+
+  - id: "3a"
+    name: "Currency vs. Store of Value"
+    events:
+      - {id: "ten3aevent1", date: "2010-05-22", label: "First purchase of goods (pizzas)"}
+      - {id: "ten3aevent2", date: "2014-01-09", label: "Overstock.com accepts bitcoin"}
+      - {id: "ten3aevent3", date: "2020-08-11", label: "MicroStrategy acquires bitcoin as treasury reserve"}
+      - {id: "ten3aevent4", date: "2022-01-05", label: "JP Morgan: bitcoin competes with gold"}
+
+  - id: "3b"
+    name: "Store of Value vs. Speculative Asset"
+    events:
+      - {id: "ten3bevent1", date: "2013-03-25", label: "IRS/FinCEN treats bitcoin as property/value"}
+      - {id: "ten3bevent2", date: "2014-07-29", label: "First hardware cold wallet released"}
+      - {id: "ten3bevent3", date: "2017-12-01", label: "CFTC allows trading of bitcoin-related contracts"}
+      - {id: "ten3bevent4", date: "2021-10-19", label: "First bitcoin-linked ETF"}
+
+  - id: "4"
+    name: "Outsider/Anti-Institutional vs. Integration into Traditional Finance"
+    events:
+      - {id: "ten4event1", date: "2011-06-14", label: "WikiLeaks accepts bitcoin donations"}
+      - {id: "ten4event2", date: "2013-07-23", label: "SEC investor alert on bitcoin Ponzi schemes"}
+      - {id: "ten4event3", date: "2014-02-11", label: "Canada applies AML/CTF regulations to bitcoin"}
+      - {id: "ten4event4", date: "2019-02-25", label: "NASDAQ begins offering BTC/ETH indices"}
